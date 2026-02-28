@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yg Dark System</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{overflow:hidden;background:black;color:white}
+
+/* ===== TELA INOCENTE ===== */
+#innocent{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:black;
+overflow:hidden;
+}
+
+.blackhole{
+position:relative;
+width:280px;
+height:280px;
+border-radius:50%;
+background:radial-gradient(circle,#b200ff 0%,#3b0066 40%,#000 75%);
+animation:spin 10s linear infinite;
+box-shadow:0 0 120px #a100ff;
+}
+
+.blackhole::before{
+content:"";
+position:absolute;
+width:340px;
+height:340px;
+border-radius:50%;
+border:2px solid #a100ff55;
+top:-30px;
+left:-30px;
+animation:spinReverse 20s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+@keyframes spinReverse{
+from{transform:rotate(360deg)}
+to{transform:rotate(0deg)}
+}
+
+/* Partículas */
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:#c300ff;
+border-radius:50%;
+animation:orbit 6s linear infinite;
+}
+@keyframes orbit{
+from{transform:rotate(0deg) translateX(180px) rotate(0deg)}
+to{transform:rotate(360deg) translateX(180px) rotate(-360deg)}
+}
+
+/* Meteoros */
+.meteor{
+position:absolute;
+width:2px;
+height:80px;
+background:linear-gradient(transparent,#c300ff);
+animation:meteor 2.5s linear infinite;
+opacity:0.6;
+}
+@keyframes meteor{
+from{transform:translateY(-200px) translateX(-100px)}
+to{transform:translateY(100vh) translateX(300px)}
+}
+
+/* ===== PAINEL ===== */
+#panel{
+position:fixed;
+width:100%;
+height:100%;
+background:#0a0015;
+display:none;
+flex-direction:column;
+padding:20px;
+overflow:auto;
+animation:fade 0.5s ease;
+}
+@keyframes fade{
+from{opacity:0}
+to{opacity:1}
+}
+
+h1{text-align:center;margin-bottom:20px;color:#c300ff}
+
+.columns{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+
+.column{
+background:#140022;
+padding:10px;
+border-radius:10px;
+}
+
+.column h2{
+cursor:pointer;
+background:#1f0035;
+padding:8px;
+border-radius:6px;
+text-align:center;
+}
+
+.functions{
+display:none;
+margin-top:8px;
+}
+
+.func{
+background:#1a0030;
+margin:5px 0;
+padding:7px;
+border-radius:6px;
+cursor:pointer;
+text-align:center;
+transition:0.3s;
+}
+.func:hover{transform:scale(1.05)}
+.func.active{
+background:#7b00ff;
+box-shadow:0 0 10px #c300ff;
+}
+
+.premium{
+border:2px solid #c300ff;
+box-shadow:0 0 20px #c300ff;
+}
+
+button{
+margin-top:15px;
+padding:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#7b00ff;
+color:white;
+}
+
+/* ===== LOADING ===== */
+#loadingScreen{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.loader{
+border:5px solid #333;
+border-top:5px solid #c300ff;
+border-radius:50%;
+width:60px;
+height:60px;
+animation:spin 1s linear infinite;
+margin-bottom:15px;
+}
+
+#progressBar{
+width:220px;
+height:10px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+}
+#progress{
+width:0%;
+height:100%;
+background:#c300ff;
+}
+
+#notify{
+position:fixed;
+top:20px;
+right:20px;
+background:#7b00ff;
+padding:10px;
+border-radius:8px;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<div id="innocent">
+<div class="blackhole"></div>
+</div>
+
+<div id="panel">
+<h1>Yg Dark System</h1>
+
+<div class="columns">
+
+<div class="column premium">
+<h2 onclick="toggleCol(this)">🔥 Premium</h2>
+<div class="functions">
+<div class="func">Modo Precisão Avançada</div>
+<div class="func">Assistência de Foco Dinâmico</div>
+<div class="func">Controle Inteligente</div>
+<div class="func">Estabilização Adaptativa</div>
+</div>
+</div>
+
+<div class="column">
+<h2 onclick="toggleCol(this)">⚡ Performance</h2>
+<div class="functions">
+<div class="func">Otimização de RAM</div>
+<div class="func">Modo Foco Total</div>
+<div class="func">Limpeza Inteligente</div>
+<div class="func">Controle de FPS</div>
+</div>
+</div>
+
+<div class="column">
+<h2 onclick="toggleCol(this)">🌐 Rede</h2>
+<div class="functions">
+<div class="func">Monitor de Latência</div>
+<div class="func">Análise de Estabilidade</div>
+<div class="func">Sincronização Dinâmica</div>
+</div>
+</div>
+
+<div class="column">
+<h2 onclick="toggleCol(this)">🧠 Extra</h2>
+<div class="functions">
+<div class="func">Modo Concentração</div>
+<div class="func">Feedback Tátil</div>
+<div class="func">Brilho Adaptativo</div>
+</div>
+</div>
+
+</div>
+
+<button id="start">INICIAR SISTEMA</button>
+</div>
+
+<div id="loadingScreen">
+<div class="loader"></div>
+<p id="loadingText">Conectando Núcleo...</p>
+<div id="progressBar"><div id="progress"></div></div>
+</div>
+
+<div id="notify"></div>
+
+<audio id="onSound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+<audio id="offSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+<audio id="startSound" src="https://assets.mixkit.co/active_storage/sfx/2809/2809-preview.mp3"></audio>
+
+<script>
+
+/* Criar partículas */
+for(let i=0;i<6;i++){
+let p=document.createElement("div");
+p.className="particle";
+p.style.animationDelay=(i*0.8)+"s";
+document.getElementById("innocent").appendChild(p);
+}
+
+/* Criar meteoros */
+for(let i=0;i<5;i++){
+let m=document.createElement("div");
+m.className="meteor";
+m.style.left=Math.random()*100+"%";
+m.style.animationDelay=Math.random()*3+"s";
+document.getElementById("innocent").appendChild(m);
+}
+
+/* 2 cliques */
+let lastTap=0;
+document.getElementById("innocent").addEventListener("click",function(){
+let now=Date.now();
+if(now-lastTap<300){
+document.getElementById("innocent").style.display="none";
+document.getElementById("panel").style.display="flex";
+}
+lastTap=now;
+});
+
+/* Colunas */
+function toggleCol(el){
+let funcs=el.nextElementSibling;
+funcs.style.display=funcs.style.display==="block"?"none":"block";
+}
+
+/* Sons funções */
+document.querySelectorAll(".func").forEach(f=>{
+f.onclick=function(){
+f.classList.toggle("active");
+if(f.classList.contains("active")){
+document.getElementById("onSound").play().catch(()=>{});
+notify(f.innerText+" Ativado");
+}else{
+document.getElementById("offSound").play().catch(()=>{});
+notify(f.innerText+" Desativado");
+}
+};
+});
+
+function notify(msg){
+let n=document.getElementById("notify");
+n.innerText=msg;
+n.style.display="block";
+setTimeout(()=>{n.style.display="none"},2000);
+}
+
+/* INICIAR SISTEMA */
+document.getElementById("start").onclick=function(){
+
+const loading=document.getElementById("loadingScreen");
+const text=document.getElementById("loadingText");
+const progress=document.getElementById("progress");
+
+loading.style.display="flex";
+
+document.getElementById("startSound").play().catch(()=>{});
+
+/* Voz sem travar */
+setTimeout(()=>{
+try{
+let msg=new SpeechSynthesisUtterance("Sistema Dark ativado. Prepare-se.");
+msg.rate=0.8;
+msg.pitch=0.5;
+speechSynthesis.speak(msg);
+}catch(e){}
+},300);
+
+let t=0;
+let etapas=[
+"Conectando Núcleo...",
+"Sincronizando Módulos...",
+"Estabilizando Sistema...",
+"Finalizando Inicialização..."
+];
+
+let intervalo=setInterval(()=>{
+t++;
+progress.style.width=t+"%";
+
+if(t===10) text.innerText=etapas[0];
+if(t===40) text.innerText=etapas[1];
+if(t===70) text.innerText=etapas[2];
+if(t===90) text.innerText=etapas[3];
+
+if(t>=100){
+clearInterval(intervalo);
+setTimeout(()=>{
+window.location.href="https://play.google.com/store/apps/details?id=com.dts.freefireth";
+},1000);
+}
+
+},300); // 30 segundos reais
+
+};
+
+</script>
+</body>
+  </html>
